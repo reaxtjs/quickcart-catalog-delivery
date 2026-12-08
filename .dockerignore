@@ -1,0 +1,14 @@
+# TODO 1: keep the Docker build context small.
+# Exclude Git and IDE metadata, build output, local environment files,
+# and documentation that the Docker build does not use.
+# Add entries for Maven output, IDE metadata, Git metadata, and local secrets.
+.git
+.github
+.idea
+.vscode
+target
+*.iml
+.env
+README.md
+LABORATORY.md
+docs
