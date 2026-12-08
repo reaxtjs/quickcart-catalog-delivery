@@ -1,0 +1,18 @@
+$ docker compose ps
+NAME                           IMAGE                           COMMAND                  SERVICE   CREATED         STATUS                   PORTS
+quickcart-evidence-catalog-1   quickcart/catalog-service:lab   "java -jar /app/app.…"   catalog   6 seconds ago   Up 5 seconds (healthy)   0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+$ curl -fsS http://localhost:8080/api/about
+{"version":"compose-lab","service":"quickcart-catalog","banner":"QuickCart Catalogue - container deployment"}
+$ curl -fsS http://localhost:8080/api/products/SKU-77
+{"code":"SKU-77","name":"Noise-cancelling headphones","price":149.90,"available":true}
+$ curl -fsS http://localhost:8080/actuator/health/readiness
+{"status":"UP"}
+$ docker compose logs catalog
+catalog-1  | 2026-12-08T23:10:02.260Z  INFO 1 --- [quickcart-catalog-service] [           main] e.quickcart.catalog.CatalogApplication   : Started CatalogApplication in 1.044 seconds (process running for 1.273)
+ Container quickcart-evidence-catalog-1 Stopping 
+ Container quickcart-evidence-catalog-1 Stopped 
+ Container quickcart-evidence-catalog-1 Removing 
+ Container quickcart-evidence-catalog-1 Removed 
+ Network quickcart-evidence_default Removing 
+ Network quickcart-evidence_default Removed 
+NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS
